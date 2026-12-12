@@ -94,6 +94,11 @@
 
 **システム設定 > プライバシーとセキュリティ** から手動で有効にすることもできます。
 
+> **💡 権限を許可したら、アプリを一度終了して起動し直してください。**
+> 「入力監視」を許可したときは macOS がアプリの再起動を案内してくれますが、「アクセシビリティ」を許可したときは案内されません。そのため、起動し直すまで **マウススクロール反転（Reverse Mouse Scroll）** が動かないことがあります。
+>
+> 起動し直す方法：メニューバーの「E/J」アイコン →「Quit EnJaSwitcher」で終了し、`/Applications` の `EnJaSwitcher.app` をもう一度ダブルクリックします。
+
 ### ステップ 5: 動作確認
 
 メニューバーに「E/J」アイコンが表示されることを確認します。
@@ -183,6 +188,7 @@ rm -rf /Applications/EnJaSwitcher.app
 | 症状 | 対処法 |
 |------|--------|
 | **切り替えが動かない** | 「アクセシビリティ」と「入力監視」の両方で `EnJaSwitcher` が ON になっているか確認。ON なのに動かない場合は、**マイナスボタンで削除してプラスボタンで再追加**する。 |
+| **権限を許可したのにマウススクロール反転が動かない** | アプリを一度終了して起動し直す（メニューバーの「E/J」→「Quit EnJaSwitcher」→ `EnJaSwitcher.app` をダブルクリック）。「アクセシビリティ」の許可は、起動中のアプリにはすぐ反映されないことがある。 |
 | **ログイン後に自動起動しない** | メニューバーの「Launch at Login (Background)」が ON になっているか確認。「バックグラウンドでの実行を許可」のトグルも ON か確認。レガシー設定（旧 README で `/Library/LaunchAgents/` に配置した方）の場合、ログイン直後ではなく **約 1 分後に起動** することがある（[旧バージョンからの移行](#旧バージョンからの移行任意) で解消）。 |
 | **メニューバーにアイコンが出ない** | `pkill -f enja-switcher` で一旦終了してから `open /Applications/EnJaSwitcher.app` で再起動。 |
 | **アップデート後に切り替えが動かなくなった** | 新バージョンをダウンロードして上書きインストールした後、「アクセシビリティ」と「入力監視」から削除して再追加。 |
@@ -483,6 +489,11 @@ On first launch, macOS will display permission dialogs. Grant both:
 
 You can also enable them manually in **System Settings > Privacy & Security**.
 
+> **💡 After granting the permissions, quit the app once and launch it again.**
+> When you grant "Input Monitoring", macOS offers to restart the app for you, but it does not do so when you grant "Accessibility". Because of this, **Reverse Mouse Scroll** may not work until you relaunch the app.
+>
+> To relaunch: click the "E/J" icon in the menu bar → "Quit EnJaSwitcher", then double-click `EnJaSwitcher.app` in `/Applications` again.
+
 ### Step 5: Verify Operation
 
 Confirm that the "E/J" icon appears in the menu bar.
@@ -572,6 +583,7 @@ Then open **System Settings > Privacy & Security** and remove `EnJaSwitcher` wit
 | Symptom | Solution |
 |---------|----------|
 | **Switching does not work** | Verify `EnJaSwitcher` is ON in both "Accessibility" and "Input Monitoring". If still not working, **remove with the minus button and re-add with the plus button**. |
+| **Reverse Mouse Scroll does not work after granting permissions** | Quit the app once and launch it again (menu bar "E/J" → "Quit EnJaSwitcher" → double-click `EnJaSwitcher.app`). The "Accessibility" permission may not take effect in an app that is already running. |
 | **Does not auto-start at login** | Verify "Launch at Login (Background)" is checked in the menu bar, and the "Allow in the Background" toggle is ON in System Settings. If you're using the legacy setup (the one in older READMEs that placed the plist at `/Library/LaunchAgents/`), launchd may delay the launch by **about 1 minute** after login — see [Migrating from Older Versions](#migrating-from-older-versions-optional) to fix this. |
 | **No icon in the menu bar** | Run `pkill -f enja-switcher` to terminate, then `open /Applications/EnJaSwitcher.app` to restart. |
 | **Switching stops working after an update** | After installing the new version, remove and re-add `EnJaSwitcher` from both "Accessibility" and "Input Monitoring". |

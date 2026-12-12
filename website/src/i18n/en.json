@@ -93,6 +93,10 @@
         "answer": "Check that EnJaSwitcher is enabled in both \"Accessibility\" and \"Input Monitoring\" under \"System Settings > Privacy & Security\". If it's already enabled but not working, remove it with the minus button and re-add it with the plus button."
       },
       {
+        "question": "Some features don't work even after granting permissions",
+        "answer": "After granting the permissions, quit the app once and launch it again. When you grant \"Input Monitoring\", macOS offers to restart the app for you, but it does not do so when you grant \"Accessibility\", so Reverse Mouse Scroll may not work until you relaunch the app. Click the \"E/J\" icon in the menu bar → \"Quit EnJaSwitcher\", then double-click EnJaSwitcher.app again, and all features will be enabled."
+      },
+      {
         "question": "\"Unidentified developer\" or malware warning appears",
         "answer": "This appears because the app is not notarized by Apple (affects all Macs). After dismissing the warning, go to System Settings > Privacy & Security and click \"Open Anyway\". See the GitHub README for detailed steps."
       },

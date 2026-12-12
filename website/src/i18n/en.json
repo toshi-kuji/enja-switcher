@@ -118,7 +118,7 @@
       },
       {
         "question": "How is this different from ei-kana?",
-        "answer": "Like ei-kana, EnJaSwitcher maps Left Command to Eisuu (English) and Right Command to Kana (Japanese). In addition, EnJaSwitcher supports CapsLock mode, mouse side-button and scroll-wheel switching, and Reverse Mouse Scroll. It is also distributed with a developer-signed binary so permissions are less likely to be reset on recent macOS versions."
+        "answer": "Like ei-kana, EnJaSwitcher maps Left Command to Eisuu (English) and Right Command to Kana (Japanese). In addition, EnJaSwitcher supports CapsLock mode, mouse side-button and scroll-wheel switching, and Reverse Mouse Scroll. It is also signed with the same self-signed certificate for every release, so permissions are less likely to be reset after updates."
       },
       {
         "question": "My Mac Eisuu/Kana (input source) switching stopped working",
